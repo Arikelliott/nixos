@@ -18,12 +18,31 @@
 		settings = {
 			global = {
 				server_name = "matrix.raindropz.net";
-				address = "0.0.0.0";
+				address = null;
 				# database_path = "/var/lib/conduwuit";
 				new_user_displayname_suffix = "";
 			};
 		};
 	};
+
+	# - Navidrome server -
+	services.navidrome = {
+		enable = true;
+		user = "arik";
+		settings = {
+			Address = "0.0.0.0";
+			Port = 4533;
+			openFirewall = true;
+			MusicFolder = "/home/arik/navidrome/music";
+			PlaylistsPath = "/home/arik/navidrome/playlists";
+			EnableSharing = true;
+		};
+	#	plugins = with pkgs.navidromePlugins; [
+
+	#	];
+	};
+
+
 
 
 	# -------- HARDWARE --------
