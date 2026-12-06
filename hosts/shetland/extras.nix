@@ -29,11 +29,12 @@
 	services.navidrome = {
 		enable = true;
 		user = "arik";
+		group = "users";
 		settings = {
 			Address = "0.0.0.0";
 			Port = 4533;
 			openFirewall = true;
-			MusicFolder = "/home/arik/navidrome/music";
+			MusicFolder = "/mnt/navidrome/music";
 			PlaylistsPath = "/home/arik/navidrome/playlists";
 			EnableSharing = true;
 		};
