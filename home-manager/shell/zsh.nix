@@ -81,6 +81,7 @@
 		nixdev = "nix develop --command zsh";
 		hyprland = "Hyprland";
 		rm = "rm -I";
+		eyed3 = "eyeD3";
 	};
 
 	# Aliases that substitute any part of a command
