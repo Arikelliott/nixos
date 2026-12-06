@@ -12,19 +12,6 @@
 	services.gvfs.enable = true; # Mount, trash, and other functionalities
 	services.tumbler.enable = true; # Thumbnail support for images
 
-	# - Matrix server (Continuwuity) -
-	services.matrix-continuwuity = {
-		enable = true;
-		settings = {
-			global = {
-				server_name = "matrix.raindropz.net";
-				address = null;
-				# database_path = "/var/lib/conduwuit";
-				new_user_displayname_suffix = "";
-			};
-		};
-	};
-
 	# - Navidrome server -
 	services.navidrome = {
 		enable = true;
