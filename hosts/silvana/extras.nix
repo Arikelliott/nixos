@@ -151,26 +151,36 @@
 			options = ["defaults"];
 		};
 		"/mnt/b" = { # Mount 8TB HDD RAID drives.
-			device = "/dev/disk/by-uuid/8f196129-06eb-4971-aa9f-c814b242353d";
-			fsType = "ext4";
-			options = ["defaults"];
+			device = "/mnt/pools/pool1/drive*";
+			fsType = "fuse.mergerfs";
+			options = ["cache.files=partial" "dropcacheonclose=true" "category.create=mfs"];
 		};
 		"/mnt/c" = { # Mount 1TB SSD drive.
 		device = "/dev/disk/by-uuid/a030f9c6-c4e4-49e9-a18c-4769e3f3e8ac";
 		fsType = "ext4";
 		options = ["defaults"];
 		};
-		# "/home/arik/mount/nas" = { # Mount NAS storage.
-		# 	device = "172.234.215.187:/home/arik/mount";
-		# 	fsType = "nfs";
-		# 	options = [ "x-systemd.automount" "noauto" ]; # Enable lazy mounting. Only mounts when first accessed instead of at boot.
-		# };
-		# "/home/arik/mount/ddrive" = { # Windows SSD - nvme0n1p4
-		# 	device = "/dev/disk/by-uuid/247a2b30-2819-4744-b05a-c68cbc94f431";
-		# 	fsType = "ext4";
-		# 	options = ["defaults"];
-		# };
-
+		"/mnt/immich" = {
+			device = "/home/arik/Pictures";
+			depends = [
+				"/home"
+			];
+			fsType = "none";
+			options = [
+				"bind"
+			];
+		};
+		# - MergerFS and SnapRAID drive mounts -
+		"/mnt/pools/pool1/drive1" = { # Mount 8TB drive.
+			device = "/dev/disk/by-label/pool1_drive1";
+			fsType = "ext4";
+			options = ["defaults"];
+		};
+		"mnt/pools/pool1/parity1" = { # Mount 8TB parity drive.
+			device = "/dev/disk/by-label/pool1_parity1";
+			fsType = "ext4";
+			options = ["defaults"];
+		};
 	};
 
 	# Enable Software RAID (DO NOT REMOVE!!!)
@@ -369,6 +379,9 @@
 		sniffnet # Easy GUI net traffic analyzer.
 		virtualbox
 		android-tools # Android ADB SDK and Fastboot.
+
+		# --- CRITICAL SYSTEM UTILITIES ---
+		mergerfs # Merged drive/directory userspace filesystem utility. IMPORTANT: In use for my "fake RAID" array.
 
 
 		# --- GNOME EXTENSIONS ---
