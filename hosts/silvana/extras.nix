@@ -183,11 +183,28 @@
 		};
 	};
 
-	# Enable Software RAID (DO NOT REMOVE!!!)
-	boot.swraid = {
+	services.snapraid = {
 		enable = true;
-		mdadmConf = "MAILADDR nobody@nowhere";
+		dataDisks = {
+			d1 = "/mnt/pools/pool1/drive1";
+		};
+		contentFiles = [
+			"/var/snapraid.content"
+			"/mnt/pools/pool1/drive1/.snapraid.content"
+			"/mnt/pools/pool1/parity1/.snapraid.content"
+		];
+		parityFiles = [
+			"/mnt/pools/pool1/parity1/snapraid.parity"
+		];
+		sync.interval = "daily";
+		scrub.interval = "weekly";
 	};
+
+	# Enable Software RAID (DO NOT REMOVE!!!)
+	# boot.swraid = {
+	# 	enable = true;
+	# 	mdadmConf = "MAILADDR nobody@nowhere";
+	# };
 
 	# - Enable Swap File -
 	swapDevices = [ {
