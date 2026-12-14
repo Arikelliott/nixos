@@ -145,13 +145,8 @@
 			fsType = "ext4";
 			options = ["defaults"]; # Mount options (optional). NOTE: Use square brackets around string.
 		};
-		"/mnt/a" = { # Mount 1TB HDD drive.
-			device = "/dev/disk/by-uuid/aefc0e6c-76c9-462d-b154-861aa982bc4e";
-			fsType = "ext4";
-			options = ["defaults"];
-		};
-		"/mnt/b" = { # Mount 8TB HDD RAID drives.
-			device = "/mnt/pools/pool1/drive*";
+		"/mnt/pool" = { # Mount MergerFS filesystem.
+			device = "/mnt/drives/drive*";
 			fsType = "fuse.mergerfs";
 			options = ["cache.files=partial" "dropcacheonclose=true" "category.create=mfs"];
 		};
@@ -171,12 +166,17 @@
 			];
 		};
 		# - MergerFS and SnapRAID drive mounts -
-		"/mnt/pools/pool1/drive1" = { # Mount 8TB drive.
+		"/mnt/drives/drive1" = { # Mount 8TB drive.
 			device = "/dev/disk/by-label/pool1_drive1";
 			fsType = "ext4";
 			options = ["defaults"];
 		};
-		"mnt/pools/pool1/parity1" = { # Mount 8TB parity drive.
+		"/mnt/drives/drive2" = { # Mount 1TB HDD drive.
+			device = "/dev/disk/by-label/pool1_drive2";
+			fsType = "ext4";
+			options = ["defaults"];
+		};
+		"mnt/drives/parity1" = { # Mount 8TB parity drive.
 			device = "/dev/disk/by-label/pool1_parity1";
 			fsType = "ext4";
 			options = ["defaults"];
@@ -186,15 +186,17 @@
 	services.snapraid = {
 		enable = true;
 		dataDisks = {
-			d1 = "/mnt/pools/pool1/drive1";
+			d1 = "/mnt/drives/drive1";
+			d2 = "/mnt/drives/drive2";
 		};
 		contentFiles = [
 			"/var/snapraid.content"
-			"/mnt/pools/pool1/drive1/.snapraid.content"
-			"/mnt/pools/pool1/parity1/.snapraid.content"
+			"/mnt/drives/drive1/.snapraid.content"
+			"/mnt/drives/drive2/.snapraid.content"
+			"/mnt/drives/parity1/.snapraid.content"
 		];
 		parityFiles = [
-			"/mnt/pools/pool1/parity1/snapraid.parity"
+			"/mnt/drives/parity1/snapraid.parity"
 		];
 		sync.interval = "daily";
 		scrub.interval = "weekly";
