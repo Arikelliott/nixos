@@ -80,7 +80,7 @@
 		lz = "lazygit";
 		nixdev = "nix develop --command zsh";
 		hyprland = "Hyprland";
-		rm = "rm -I";
+		rm = "rm -i";
 		eyed3 = "eyeD3";
 	};
 
